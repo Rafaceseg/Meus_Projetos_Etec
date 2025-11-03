@@ -3,64 +3,110 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MauiAppHotel.Views.HospedagemContratada"
              NavigationPage.HasNavigationBar="False"
-             BackgroundColor="{StaticResource Gray100}">
+             BackgroundColor="#E9DCCB">
 
+    <!-- ===== Alterei a Paleta do Prof Tiago para um estilo mais praiano + Estilos (cores e fontes) ===== -->
+    <ContentPage.Resources>
+        <!-- Cores -->
+        <Color x:Key="Sand">#E9DCCB</Color>
+        <Color x:Key="WhiteSmoke">#F7F7F7</Color>
+        <Color x:Key="DeepBlue">#154360</Color>
+        <Color x:Key="Seafoam">#9ED0C9</Color>
+        <Color x:Key="Coral">#FF7F6A</Color>
+
+        <!-- Títulos / textos -->
+        <Style TargetType="Label" x:Key="TitleLabel">
+            <Setter Property="FontFamily" Value="CalSans" />
+            <Setter Property="FontSize" Value="50" />
+            <Setter Property="TextColor" Value="{StaticResource DeepBlue}" />
+            <Setter Property="HorizontalTextAlignment" Value="Center" />
+        </Style>
+
+        <Style TargetType="Label" x:Key="BodyLabel">
+            <Setter Property="TextColor" Value="{StaticResource DeepBlue}" />
+        </Style>
+
+        <Style TargetType="Label" x:Key="EmphasisLabel">
+            <Setter Property="TextColor" Value="{StaticResource DeepBlue}" />
+            <Setter Property="FontAttributes" Value="Bold" />
+        </Style>
+
+        <!-- Card (Frame) - só cor/borda/sombra -->
+        <Style TargetType="Frame" x:Key="CardFrame">
+            <Setter Property="BackgroundColor" Value="{StaticResource WhiteSmoke}" />
+            <Setter Property="BorderColor" Value="{StaticResource Seafoam}" />
+            <Setter Property="CornerRadius" Value="16" />
+            <Setter Property="HasShadow" Value="True" />
+            <Setter Property="Padding" Value="10" />
+            <Setter Property="Margin" Value="10" />
+        </Style>
+
+        <!-- Botão primário -->
+        <Style TargetType="Button" x:Key="PrimaryButton">
+            <Setter Property="BackgroundColor" Value="{StaticResource DeepBlue}" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="16,12" />
+        </Style>
+    </ContentPage.Resources>
+
+    <!-- ===== Layout Vertical mantive igual do prof ===== -->
     <VerticalStackLayout VerticalOptions="CenterAndExpand">
 
+        <!-- Título da suíte -->
         <Label Text="{Binding QuartoSelecionado.Descricao}"
-               TextColor="{StaticResource Primary}"
-               FontFamily="Kalam"
-               FontSize="50"
-               HorizontalTextAlignment="Center"/>
+               Style="{StaticResource TitleLabel}" />
 
-        <Frame Margin="10">
-            <StackLayout  Orientation="Horizontal" >
+        <!-- Card: adultos/crianças -->
+        <Frame Margin="10" Style="{StaticResource CardFrame}">
+            <StackLayout Orientation="Horizontal">
                 <HorizontalStackLayout HorizontalOptions="CenterAndExpand">
-                    <Label Text="Adultos: " />
-                    <Label Text="{Binding QntAdultos}" 
-                           TextColor="{StaticResource Primary}" />
+                    <Label Text="Adultos: " Style="{StaticResource BodyLabel}" />
+                    <Label Text="{Binding QntAdultos}" Style="{StaticResource EmphasisLabel}" />
                 </HorizontalStackLayout>
 
                 <HorizontalStackLayout HorizontalOptions="CenterAndExpand">
-                    <Label Text="Crianças: " />
-                    <Label Text="{Binding QntCriancas}" 
-                           TextColor="{StaticResource Primary}" />
+                    <Label Text="Crianças: " Style="{StaticResource BodyLabel}" />
+                    <Label Text="{Binding QntCriancas}" Style="{StaticResource EmphasisLabel}" />
                 </HorizontalStackLayout>
             </StackLayout>
         </Frame>
 
-        <Frame Margin="10">
+        <!-- Card: datas/estadia -->
+        <Frame Margin="10" Style="{StaticResource CardFrame}">
             <Grid ColumnDefinitions="*, *, *"
                   RowDefinitions="Auto, Auto">
-                <Label Grid.Row="0" Grid.Column="0" Text="Check-in:" />
-                <Label Grid.Row="0" Grid.Column="1" Text="Check-out:" />
-                <Label Grid.Row="0" Grid.Column="2" Text="Estadia:" />
+                <Label Grid.Row="0" Grid.Column="0" Text="Check-in:" Style="{StaticResource BodyLabel}" />
+                <Label Grid.Row="0" Grid.Column="1" Text="Check-out:" Style="{StaticResource BodyLabel}" />
+                <Label Grid.Row="0" Grid.Column="2" Text="Estadia:" Style="{StaticResource BodyLabel}" />
 
-                <Label Grid.Row="1" Grid.Column="0" 
+                <Label Grid.Row="1" Grid.Column="0"
                        Text="{Binding DataCheckIn, StringFormat='{}{0:dd/MM/yyyy}'}"
-                       TextColor="{StaticResource Primary}" />
+                       Style="{StaticResource EmphasisLabel}" />
 
-                <Label Grid.Row="1" Grid.Column="1" 
+                <Label Grid.Row="1" Grid.Column="1"
                        Text="{Binding DataCheckOut, StringFormat='{}{0:dd/MM/yyyy}'}"
-                       TextColor="{StaticResource Primary}" />
+                       Style="{StaticResource EmphasisLabel}" />
 
-                <Label Grid.Row="1" Grid.Column="2" 
+                <Label Grid.Row="1" Grid.Column="2"
                        Text="{Binding Estadia}"
-                       TextColor="{StaticResource Primary}"/>
+                       Style="{StaticResource EmphasisLabel}" />
             </Grid>
         </Frame>
 
-        <Frame Margin="10">
+        <!-- Card: valor total -->
+        <Frame Margin="10" Style="{StaticResource CardFrame}">
             <HorizontalStackLayout HorizontalOptions="CenterAndExpand">
-                <Label Text="Valor Total: " />
-                <Label Text="{Binding ValorTotal, StringFormat='{}{0:c}'} "
-                       TextColor="{StaticResource Primary}" />
+                <Label Text="Valor Total: " Style="{StaticResource BodyLabel}" />
+                <Label Text="{Binding ValorTotal, StringFormat='{}{0:c}'}"
+                       Style="{StaticResource EmphasisLabel}" />
             </HorizontalStackLayout>
         </Frame>
 
+        <!-- Botão voltar -->
         <Button Text="Voltar"
                 HorizontalOptions="Center"
-                Clicked="Button_Clicked" />
-
+                Clicked="Button_Clicked"
+                Style="{StaticResource PrimaryButton}" />
     </VerticalStackLayout>
 </ContentPage>

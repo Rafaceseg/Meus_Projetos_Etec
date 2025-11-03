@@ -4,93 +4,299 @@
              x:Class="MauiAppHotel.Views.ContratacaoHospedagem"
              Title="ContratacaoHospedagem"
              NavigationPage.HasNavigationBar="False"
-             BackgroundColor="{StaticResource Gray100}">
+             BackgroundColor="#E9DCCB">
 
-    <VerticalStackLayout VerticalOptions="CenterAndExpand"
+    <!-- ===== Alterei a Paleta do Prof Tiago para um estilo mais praiano + Estilos (cores e fontes) ===== -->
+    <ContentPage.Resources>
+        <!-- Cores -->
+        <Color x:Key="Sand">#E9DCCB</Color>
+        <Color x:Key="WhiteSmoke">#F7F7F7</Color>
+        <Color x:Key="DeepBlue">#154360</Color>
+        <Color x:Key="Seafoam">#9ED0C9</Color>
+        <Color x:Key="Coral">#FF7F6A</Color>
+        <!-- Estados do botão -->
+        <Color x:Key="SeafoamDark">#7FBDB4</Color>
+        <Color x:Key="SeafoamLight">#BFE3DE</Color>
+
+        <!-- Usei Brushes -->
+        <SolidColorBrush x:Key="WhiteSmokeBrush" Color="{StaticResource WhiteSmoke}" />
+        <SolidColorBrush x:Key="DeepBlueBrush"   Color="{StaticResource DeepBlue}" />
+        <SolidColorBrush x:Key="SeafoamBrush"    Color="{StaticResource Seafoam}" />
+
+        <!-- Tipos -->
+        <Style TargetType="Label" x:Key="TitleLabel">
+            <Setter Property="FontFamily" Value="CalSans" />
+            <Setter Property="FontSize" Value="50" />
+            <Setter Property="TextColor" Value="{StaticResource DeepBlue}" />
+            <Setter Property="HorizontalTextAlignment" Value="Center" />
+        </Style>
+
+        <Style TargetType="Label" x:Key="SectionLabel">
+            <Setter Property="FontFamily" Value="CalSans" />
+            <Setter Property="FontSize" Value="Subtitle" />
+            <Setter Property="TextTransform" Value="Uppercase" />
+            <Setter Property="TextColor" Value="{StaticResource DeepBlue}" />
+        </Style>
+
+        <Style TargetType="Label" x:Key="BodyLabel">
+            <Setter Property="TextColor" Value="{StaticResource DeepBlue}" />
+        </Style>
+
+        <!-- Cartão -->
+        <Style TargetType="Border" x:Key="CardBorder">
+            <Setter Property="Stroke" Value="{StaticResource SeafoamBrush}" />
+            <Setter Property="StrokeThickness" Value="2" />
+            <Setter Property="Background" Value="{StaticResource WhiteSmokeBrush}" />
+            <Setter Property="Padding" Value="10" />
+            <Setter Property="Margin" Value="10,10,10,0" />
+            <Setter Property="StrokeShape">
+                <Setter.Value>
+                    <RoundRectangle CornerRadius="16" />
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Shadow">
+                <Setter.Value>
+                    <Shadow Brush="#33000000" Offset="0,2" Radius="6" Opacity="0.5"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Botão principal -->
+        <Style TargetType="Button" x:Key="PrimaryButton">
+            <Setter Property="BackgroundColor" Value="{StaticResource DeepBlue}" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="16,12" />
+        </Style>
+
+        <!-- Botões (−/+) pequenos, na cor Seafoam, com efeito de press pra alinhar com as cores do tema -->
+        <Style TargetType="Button" x:Key="IconButtonSeafoam">
+            <Setter Property="BackgroundColor" Value="{StaticResource Seafoam}" />
+            <Setter Property="TextColor" Value="{StaticResource DeepBlue}" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="HeightRequest" Value="28" />
+            <Setter Property="WidthRequest"  Value="28" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="BorderColor" Value="{StaticResource DeepBlue}" />
+            <Setter Property="BorderWidth" Value="1" />
+            <Setter Property="Shadow">
+                <Setter.Value>
+                    <Shadow Brush="#33000000" Offset="0,1" Radius="3" Opacity="0.35" />
+                </Setter.Value>
+            </Setter>
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <Setter.Value>
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Seafoam}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Pressed">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="{StaticResource SeafoamDark}" />
+                                    <Setter Property="BorderColor" Value="{StaticResource DeepBlue}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Disabled">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="{StaticResource SeafoamLight}" />
+                                    <Setter Property="TextColor" Value="#66808B" />
+                                    <Setter Property="BorderColor" Value="#66808B" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Inputs -->
+        <Style TargetType="Picker" x:Key="InputPicker">
+            <Setter Property="BackgroundColor" Value="{StaticResource WhiteSmoke}" />
+            <Setter Property="TextColor" Value="{StaticResource DeepBlue}" />
+        </Style>
+
+        <Style TargetType="DatePicker" x:Key="InputDate">
+            <Setter Property="BackgroundColor" Value="{StaticResource WhiteSmoke}" />
+            <Setter Property="TextColor" Value="{StaticResource DeepBlue}" />
+            <Setter Property="Format" Value="dd/MM/yyyy" />
+        </Style>
+    </ContentPage.Resources>
+
+    <!-- ========== Layout ========== -->
+    <VerticalStackLayout VerticalOptions="Center"
                          Padding="10"
                          Spacing="10">
 
-        <Label Text="Cálculo da Diária"
-               FontFamily="Kalam"
-               FontSize="50"
-               TextColor="{StaticResource Primary}" />
+        <!-- Título -->
+        <Label Text="Cálculo da Diária" Style="{StaticResource TitleLabel}" />
 
-        <Frame Padding="10">
-            <VerticalStackLayout>
-                <Grid RowDefinitions="Auto, Auto"
-                      ColumnDefinitions="*, *, 2*">
+        <!-- Card principal -->
+        <Border Style="{StaticResource CardBorder}">
+            <VerticalStackLayout Spacing="12">
 
+                <!-- Pessoas -->
+                <Grid RowDefinitions="Auto,Auto"
+                      ColumnDefinitions="Auto,Auto,Auto,Auto,Auto"
+                      ColumnSpacing="8" RowSpacing="8">
+
+                    <!-- Adultos -->
                     <Label Grid.Row="0" Grid.Column="0"
-                           Text="Adultos:" />
+                           Text="Adultos:" Style="{StaticResource BodyLabel}" />
 
                     <Label Grid.Row="0" Grid.Column="1"
-                           TextColor="{StaticResource Primary}"
                            Text="{Binding Value}"
-                           BindingContext="{x:Reference stp_adultos}"/>
+                           BindingContext="{x:Reference stp_adultos}"
+                           Style="{StaticResource BodyLabel}" />
 
-                    <Stepper Grid.Row="0" Grid.Column="2"
+                    <!-- − (visível apenas quando Value >= 1) -->
+                    <Button Grid.Row="0" Grid.Column="2"
+                            Text="−"
+                            Clicked="BtnSubAdultos_Clicked">
+                        <Button.Style>
+                            <Style BasedOn="{StaticResource IconButtonSeafoam}" TargetType="Button">
+                                <Style.Triggers>
+                                    <DataTrigger TargetType="Button"
+                                                 Binding="{Binding Source={x:Reference stp_adultos}, Path=Value}"
+                                                 Value="0">
+                                        <Setter Property="IsVisible" Value="False" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+
+                    <Button Grid.Row="0" Grid.Column="3"
+                            Text="+"
+                            Style="{StaticResource IconButtonSeafoam}"
+                            Clicked="BtnAddAdultos_Clicked"/>
+
+                    <Stepper Grid.Row="0" Grid.Column="4"
                              x:Name="stp_adultos"
-                             Minimum="0"
-                             Maximum="10"
-                             Increment="1" />
+                             Minimum="0" Maximum="10" Increment="1"
+                             BackgroundColor="{StaticResource WhiteSmoke}" />
 
+                    <!-- Crianças -->
                     <Label Grid.Row="1" Grid.Column="0"
-                           Text="Crianças:" />
+                           Text="Crianças:" Style="{StaticResource BodyLabel}" />
 
                     <Label Grid.Row="1" Grid.Column="1"
-                           TextColor="{StaticResource Primary}"
                            Text="{Binding Value}"
-                           BindingContext="{x:Reference stp_criancas}"/>
+                           BindingContext="{x:Reference stp_criancas}"
+                           Style="{StaticResource BodyLabel}" />
 
-                    <Stepper Grid.Row="1" Grid.Column="2"
+                    <!-- − (visível apenas quando Value >= 1) -->
+                    <Button Grid.Row="1" Grid.Column="2"
+                            Text="−"
+                            Clicked="BtnSubCriancas_Clicked">
+                        <Button.Style>
+                            <Style BasedOn="{StaticResource IconButtonSeafoam}" TargetType="Button">
+                                <Style.Triggers>
+                                    <DataTrigger TargetType="Button"
+                                                 Binding="{Binding Source={x:Reference stp_criancas}, Path=Value}"
+                                                 Value="0">
+                                        <Setter Property="IsVisible" Value="False" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+
+                    <Button Grid.Row="1" Grid.Column="3"
+                            Text="+"
+                            Style="{StaticResource IconButtonSeafoam}"
+                            Clicked="BtnAddCriancas_Clicked" />
+
+                    <Stepper Grid.Row="1" Grid.Column="4"
                              x:Name="stp_criancas"
-                             Minimum="0"
-                             Maximum="10"
-                             Increment="1" />
+                             Minimum="0" Maximum="10" Increment="1"
+                             BackgroundColor="{StaticResource WhiteSmoke}" />
                 </Grid>
 
-                <Frame Padding="10" Margin="10">
-                    <VerticalStackLayout>
+                <!-- Suíte -->
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Escolha sua Suíte" Style="{StaticResource SectionLabel}" />
 
-                        <Label Text="Escolha sua Suíte"
-                               TextTransform="Uppercase"
-                               FontSize="Subtitle"
-                               TextColor="{StaticResource Primary}"/>
+                        <!-- Campo com borda visível para o Picker -->
+                        <Border Stroke="{StaticResource SeafoamBrush}"
+                StrokeThickness="2"
+                Background="{StaticResource WhiteSmokeBrush}"
+                Padding="6" Margin="0">
+                            <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                                <Picker x:Name="pck_quarto"
+                        Title="Selecione sua Acomodação"
+                        TitleColor="{StaticResource DeepBlue}"
+                        TextColor="{StaticResource DeepBlue}"
+                        BackgroundColor="Transparent"
+                        HeightRequest="44"
+                        HorizontalOptions="Fill"
+                        Style="{StaticResource InputPicker}"
+                        ItemDisplayBinding="{Binding Descricao}" />
+                                <Label Grid.Column="1"
+                       Text="▾"
+                       FontSize="20"
+                       TextColor="{StaticResource DeepBlue}"
+                       VerticalTextAlignment="Center"
+                       Margin="8,0,6,0"/>
+                            </Grid>
+                        </Border>
 
-                        <Picker x:Name="pck_quarto"
-                                Title="Selecione sua Acomodação"
-                                ItemDisplayBinding="{Binding Descricao}"/>
+                        <!-- Mostra a suíte selecionada -->
+                        <Label
+            FontAttributes="Bold"
+            TextColor="{StaticResource DeepBlue}"
+            Margin="4,0,0,0">
+                            <Label.Triggers>
+                                <!-- Esconde o texto quando nada estiver selecionado -->
+                                <DataTrigger TargetType="Label"
+                             Binding="{Binding Source={x:Reference pck_quarto}, Path=SelectedItem}"
+                             Value="{x:Null}">
+                                    <Setter Property="IsVisible" Value="False" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                            <Label.Text>
+                                <MultiBinding StringFormat="Selecionada: {0}">
+                                    <!-- pega a descrição do objeto Quarto selecionado -->
+                                    <Binding Source="{x:Reference pck_quarto}" Path="SelectedItem.Descricao" />
+                                </MultiBinding>
+                            </Label.Text>
+                        </Label>
                     </VerticalStackLayout>
-                </Frame>
+                </Border>
 
-                <Frame Padding="10"
-                       Margin="10">
+                <!-- Período -->
+                <Border Style="{StaticResource CardBorder}">
                     <VerticalStackLayout Spacing="10">
-
                         <Label Text="Período da Estadia"
-                               TextTransform="Uppercase"
-                               FontSize="Subtitle"
-                               TextColor="{StaticResource Primary}"/>
+                               Style="{StaticResource SectionLabel}" />
 
-                        <HorizontalStackLayout HorizontalOptions="CenterAndExpand">
-                            <Label Text="Check-in:" />
+                        <HorizontalStackLayout HorizontalOptions="Center" Spacing="8">
+                            <Label Text="Check-in:" Style="{StaticResource BodyLabel}" />
                             <DatePicker x:Name="dtpck_checkin"
                                         DateSelected="dtpck_checkin_DateSelected"
-                                        Format="dd/MM/yyyy" />
+                                        Style="{StaticResource InputDate}" />
                         </HorizontalStackLayout>
 
-                        <HorizontalStackLayout HorizontalOptions="CenterAndExpand">
-                            <Label Text="Check-out:" />
+                        <HorizontalStackLayout HorizontalOptions="Center" Spacing="8">
+                            <Label Text="Check-out:" Style="{StaticResource BodyLabel}" />
                             <DatePicker x:Name="dtpck_checkout"
-                                        Format="dd/MM/yyyy" />
+                                        Style="{StaticResource InputDate}" />
                         </HorizontalStackLayout>
                     </VerticalStackLayout>
-                </Frame>
+                </Border>
 
-                <Button Text="Avançar" Clicked="Button_Clicked"   />
+                <!-- CTA -->
+                <Button Text="Avançar"
+                        Clicked="Button_Clicked"
+                        Style="{StaticResource PrimaryButton}" />
 
             </VerticalStackLayout>
-        </Frame>
+        </Border>
 
     </VerticalStackLayout>
 
