@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             
+             x:Class="MauiAppHotel.Views.TourHotel"
+             
+             Title="Conheça nosso Hotel"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#E9DCCB">
+    <ContentPage.Resources>
+        <Color x:Key="Sand">#E9DCCB</Color>
+        <Color x:Key="WhiteSmoke">#F7F7F7</Color>
+        <Color x:Key="DeepBlue">#154360</Color>
+        <Color x:Key="Seafoam">#9ED0C9</Color>
+        <Color x:Key="Coral">#FF7F6A</Color>
+        <Color x:Key="SeafoamDark">#7FBDB4</Color>
+        <Color x:Key="SeafoamLight">#BFE3DE</Color>
+
+        <SolidColorBrush x:Key="WhiteSmokeBrush" Color="{StaticResource WhiteSmoke}" />
+        <SolidColorBrush x:Key="DeepBlueBrush"   Color="{StaticResource DeepBlue}" />
+        <SolidColorBrush x:Key="SeafoamBrush"    Color="{StaticResource Seafoam}" />
+
+        <Style TargetType="Label" x:Key="TitleLabel">
+            <Setter Property="FontFamily" Value="CalSans" />
+            <Setter Property="FontSize" Value="50" />
+            <Setter Property="TextColor" Value="{StaticResource DeepBlue}" />
+            <Setter Property="HorizontalTextAlignment" Value="Center" />
+        </Style>
+
+        <Style TargetType="Label" x:Key="SectionLabel">
+            <Setter Property="FontFamily" Value="CalSans" />
+            <Setter Property="FontSize" Value="Subtitle" />
+            <Setter Property="TextTransform" Value="Uppercase" />
+            <Setter Property="TextColor" Value="{StaticResource DeepBlue}" />
+        </Style>
+
+        <Style TargetType="Label" x:Key="BodyLabel">
+            <Setter Property="TextColor" Value="{StaticResource DeepBlue}" />
+        </Style>
+
+        <Style TargetType="Border" x:Key="CardBorder">
+            <Setter Property="Stroke" Value="{StaticResource SeafoamBrush}" />
+            <Setter Property="StrokeThickness" Value="2" />
+            <Setter Property="Background" Value="{StaticResource WhiteSmokeBrush}" />
+            <Setter Property="Padding" Value="10" />
+            <Setter Property="Margin" Value="10,10,10,0" />
+            <Setter Property="StrokeShape">
+                <Setter.Value>
+                    <RoundRectangle CornerRadius="16" />
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Shadow">
+                <Setter.Value>
+                    <Shadow Brush="#33000000" Offset="0,2" Radius="6" Opacity="0.5"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="Button" x:Key="PrimaryButton">
+            <Setter Property="BackgroundColor" Value="{StaticResource DeepBlue}" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="16,12" />
+        </Style>
+
+        <Style TargetType="Button" x:Key="IconButtonSeafoam">
+        </Style>
+
+        <Style TargetType="Picker" x:Key="InputPicker">
+        </Style>
+
+        <Style TargetType="DatePicker" x:Key="InputDate">
+        </Style>
+    </ContentPage.Resources>
+    <ScrollView>
+        <VerticalStackLayout Padding="10" Spacing="10">
+
+            <Label Text="Tour pelo Hotel" 
+                   Style="{StaticResource TitleLabel}" 
+                   Margin="0,10,0,10"/>
+
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Nossa Piscina" Style="{StaticResource SectionLabel}" />
+
+                    <Image Source="piscina.jpg" 
+                           Aspect="AspectFill"
+                           HeightRequest="200"
+                           HorizontalOptions="Fill" />
+
+                    <Label Text="Relaxe em nossa piscina com borda infinita e vista para o mar. Um oásis de tranquilidade espera por você."
+                           Style="{StaticResource BodyLabel}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Recepção e Lobby" Style="{StaticResource SectionLabel}" />
+
+                    <Image Source="lobby.jpg"
+                           Aspect="AspectFill"
+                           HeightRequest="200"
+                           HorizontalOptions="Fill" />
+
+                    <Label Text="Um espaço aconchegante para seu check-in, com bar e área de estar."
+                           Style="{StaticResource BodyLabel}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Suíte Master" Style="{StaticResource SectionLabel}" />
+
+                    <Image Source="suite.jpg"
+                           Aspect="AspectFill"
+                           HeightRequest="200"
+                           HorizontalOptions="Fill" />
+
+                    <Label Text="Conforto e luxo com varanda privativa e a melhor vista para o oceano."
+                           Style="{StaticResource BodyLabel}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Restaurante" Style="{StaticResource SectionLabel}" />
+
+                    <Image Source="restaurante.jpg"
+                           Aspect="AspectFill"
+                           HeightRequest="200"
+                           HorizontalOptions="Fill" />
+
+                    <Label Text="Gastronomia local e internacional em um ambiente sofisticado e acolhedor."
+                           Style="{StaticResource BodyLabel}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Voltar"
+                    Clicked="VoltarButton_Clicked" Style="{StaticResource PrimaryButton}"
+                    Margin="10,20,10,10" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -102,7 +102,15 @@
                        Style="{StaticResource EmphasisLabel}" />
             </HorizontalStackLayout>
         </Frame>
+        
+        <!-- Botão Tour Virtual -->
 
+        <Button Text="Clique e faça um Tour Virtual"
+                HorizontalOptions="Center"
+                Clicked="TourButton_Clicked" 
+                Style="{StaticResource PrimaryButton}"
+                Margin="10,20,10,5" />
+        
         <!-- Botão voltar -->
         <Button Text="Voltar"
                 HorizontalOptions="Center"
