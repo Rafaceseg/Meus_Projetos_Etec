@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppEventos.App">
+    <Application.Resources>
+
+        <!-- PALETA LILÁS (fundo claro) -->
+        <Color x:Key="AppBackground">#F8F5FF</Color>
+        <!-- Lilás bem clarinho para o fundo -->
+        <Color x:Key="SurfaceColor">#FFFFFF</Color>
+        <!-- Cartões/contêineres -->
+        <Color x:Key="PrimaryColor">#7C3AED</Color>
+        <!-- Lilás forte para botões/ações -->
+        <Color x:Key="PrimaryLight">#E9D5FF</Color>
+        <!-- Lilás claro para realces/bordas -->
+        <Color x:Key="PrimaryTextColor">#2D1B4E</Color>
+        <!-- Roxo escuro: texto principal -->
+        <Color x:Key="SecondaryTextColor">#5B4B7A</Color>
+        <!-- Roxo médio: texto secundário -->
+        <Color x:Key="BorderColor">#E9D5FF</Color>
+        <!-- Borda suave lilás claro -->
+        <Color x:Key="PlaceholderColor">#C4B5FD</Color>
+        <!-- Placeholder lilás clarinho -->
+        <Color x:Key="DangerColor">#DC2626</Color>
+        <!-- Erro (vermelho) -->
+
+        <!-- Fundo padrão das páginas -->
+        <Style TargetType="ContentPage">
+            <Setter Property="BackgroundColor" Value="{StaticResource AppBackground}" />
+        </Style>
+
+        <!-- Texto padrão -->
+        <Style TargetType="Label">
+            <Setter Property="TextColor" Value="{DynamicResource PrimaryTextColor}" />
+        </Style>
+
+        <!-- Entradas (Entry) -->
+        <Style TargetType="Entry">
+            <Setter Property="TextColor" Value="{DynamicResource PrimaryTextColor}" />
+            <Setter Property="PlaceholderColor" Value="{DynamicResource PlaceholderColor}" />
+            <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceColor}" />
+            <Setter Property="ClearButtonVisibility" Value="WhileEditing"/>
+            <Setter Property="Margin" Value="0,0,0,2"/>
+        </Style>
+
+        <!-- DatePicker -->
+        <Style TargetType="DatePicker">
+            <Setter Property="Format" Value="dd/MM/yyyy"/>
+            <Setter Property="TextColor" Value="{DynamicResource PrimaryTextColor}" />
+            <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceColor}" />
+        </Style>
+
+        <!-- Botões lilás com contraste bom -->
+        <Style TargetType="Button">
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="16,12"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="BackgroundColor" Value="{StaticResource PrimaryColor}"/>
+            <Setter Property="TextColor" Value="White"/>
+        </Style>
+
+        <!-- Contêineres (cards) -->
+        <Style TargetType="Frame">
+            <Setter Property="CornerRadius" Value="16"/>
+            <Setter Property="HasShadow" Value="True"/>
+            <Setter Property="Padding" Value="16"/>
+            <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceColor}" />
+            <Setter Property="BorderColor" Value="{DynamicResource BorderColor}" />
+        </Style>
+
+        <!-- Separador opcional (use com BoxView Style="{StaticResource Divider}") -->
+        <Style TargetType="BoxView" x:Key="Divider">
+            <Setter Property="HeightRequest" Value="1"/>
+            <Setter Property="Color" Value="{DynamicResource BorderColor}"/>
+            <Setter Property="Opacity" Value="1"/>
+        </Style>
+
+    </Application.Resources>
+</Application>

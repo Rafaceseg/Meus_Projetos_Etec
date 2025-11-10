@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppEventos.Views.ResumoEventoPage"
+             Title="Resumo do Evento">
+    <ScrollView>
+        <VerticalStackLayout Spacing="12" Padding="20">
+            <Label Text="Detalhes do Evento"
+               FontSize="20"
+               HorizontalTextAlignment="Center"
+               Margin="0,0,0,8"
+               TextColor="#DDD6FE"/>
+            <Frame>
+                <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                      ColumnDefinitions="Auto,*"
+                      ColumnSpacing="12" RowSpacing="10">
+
+                    <Label Text="Nome:" Grid.Row="0" Grid.Column="0" FontAttributes="Bold"/>
+                    <Label Text="{Binding Nome}" Grid.Row="0" Grid.Column="1"/>
+
+                    <Label Text="Início:" Grid.Row="1" Grid.Column="0" FontAttributes="Bold"/>
+                    <Label Text="{Binding DataInicio, StringFormat='{}{0:dd/MM/yyyy}'}" Grid.Row="1" Grid.Column="1"/>
+
+                    <Label Text="Término:" Grid.Row="2" Grid.Column="0" FontAttributes="Bold"/>
+                    <Label Text="{Binding DataTermino, StringFormat='{}{0:dd/MM/yyyy}'}" Grid.Row="2" Grid.Column="1"/>
+
+                    <Label Text="Duração (dias):" Grid.Row="3" Grid.Column="0" FontAttributes="Bold"/>
+                    <Label Text="{Binding DuracaoEmDias}" Grid.Row="3" Grid.Column="1"/>
+
+                    <Label Text="Participantes:" Grid.Row="4" Grid.Column="0" FontAttributes="Bold"/>
+                    <Label Text="{Binding NumeroParticipantes}" Grid.Row="4" Grid.Column="1"/>
+
+                    <Label Text="Local:" Grid.Row="5" Grid.Column="0" FontAttributes="Bold"/>
+                    <Label Text="{Binding Local}" Grid.Row="5" Grid.Column="1"/>
+
+                    <Label Text="Custo por participante:" Grid.Row="6" Grid.Column="0" FontAttributes="Bold"/>
+                    <Label Text="{Binding CustoPorParticipante, StringFormat='R$ {0:N2}'}" Grid.Row="6" Grid.Column="1"/>
+
+                    <Label Text="Custo total:" Grid.Row="7" Grid.Column="0" FontAttributes="Bold"/>
+                    <Label Text="{Binding CustoTotal, StringFormat='{}{0:C2}'}" Grid.Row="7" Grid.Column="1"/>
+                </Grid>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
